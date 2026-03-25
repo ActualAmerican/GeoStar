@@ -1,0 +1,153 @@
+[gd_scene load_steps=2 format=3 uid="uid://pachinko_board"]
+
+[ext_resource type="Script" path="res://scripts/PachinkoBoard.gd" id="1_board_script"]
+
+[node name="PachinkoBoard" type="Control"]
+clip_contents = true
+custom_minimum_size = Vector2(0, 560)
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 3
+script = ExtResource("1_board_script")
+
+[node name="BoardFrame" type="PanelContainer" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Background" type="ColorRect" parent="BoardFrame"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0.05, 0.07, 0.11, 1)
+
+[node name="BoardViewportContainer" type="SubViewportContainer" parent="BoardFrame"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+stretch = true
+mouse_filter = 2
+
+[node name="BoardViewport" type="SubViewport" parent="BoardFrame/BoardViewportContainer"]
+transparent_bg = true
+handle_input_locally = false
+
+[node name="World" type="Node2D" parent="BoardFrame/BoardViewportContainer/BoardViewport"]
+
+[node name="BoardCamera" type="Camera2D" parent="BoardFrame/BoardViewportContainer/BoardViewport/World"]
+enabled = true
+position_smoothing_enabled = false
+rotation_smoothing_enabled = false
+
+[node name="StaticRoot" type="Node2D" parent="BoardFrame/BoardViewportContainer/BoardViewport/World"]
+
+[node name="SensorRoot" type="Node2D" parent="BoardFrame/BoardViewportContainer/BoardViewport/World"]
+
+[node name="PegFxRoot" type="Node2D" parent="BoardFrame/BoardViewportContainer/BoardViewport/World"]
+
+[node name="TraceRoot" type="Node2D" parent="BoardFrame/BoardViewportContainer/BoardViewport/World"]
+
+[node name="ChipRoot" type="Node2D" parent="BoardFrame/BoardViewportContainer/BoardViewport/World"]
+
+[node name="ChamberLabels" type="Control" parent="BoardFrame/BoardViewportContainer/BoardViewport/World"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+
+[node name="BadgeGreen" type="Panel" parent="BoardFrame/BoardViewportContainer/BoardViewport/World/ChamberLabels"]
+layout_mode = 0
+
+[node name="BadgeBlue" type="Panel" parent="BoardFrame/BoardViewportContainer/BoardViewport/World/ChamberLabels"]
+layout_mode = 0
+
+[node name="BadgePurple" type="Panel" parent="BoardFrame/BoardViewportContainer/BoardViewport/World/ChamberLabels"]
+layout_mode = 0
+
+[node name="BadgeRed" type="Panel" parent="BoardFrame/BoardViewportContainer/BoardViewport/World/ChamberLabels"]
+layout_mode = 0
+
+[node name="BadgeGold" type="Panel" parent="BoardFrame/BoardViewportContainer/BoardViewport/World/ChamberLabels"]
+layout_mode = 0
+
+[node name="Overlay" type="Control" parent="BoardFrame"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+
+[node name="TitleLabel" type="Label" parent="BoardFrame/Overlay"]
+visible = false
+layout_mode = 1
+anchors_preset = 10
+anchor_right = 1.0
+offset_top = 8.0
+offset_bottom = 36.0
+grow_horizontal = 2
+horizontal_alignment = 1
+text = "Starfall Board"
+
+[node name="BucketGreen" type="Label" parent="BoardFrame/BoardViewportContainer/BoardViewport/World/ChamberLabels"]
+layout_mode = 0
+horizontal_alignment = 1
+vertical_alignment = 1
+autowrap_mode = 2
+theme_override_font_sizes/font_size = 18
+text = "Easy"
+
+[node name="BucketBlue" type="Label" parent="BoardFrame/BoardViewportContainer/BoardViewport/World/ChamberLabels"]
+layout_mode = 0
+horizontal_alignment = 1
+vertical_alignment = 1
+autowrap_mode = 2
+theme_override_font_sizes/font_size = 18
+text = "Balanced"
+
+[node name="BucketPurple" type="Label" parent="BoardFrame/BoardViewportContainer/BoardViewport/World/ChamberLabels"]
+layout_mode = 0
+horizontal_alignment = 1
+vertical_alignment = 1
+autowrap_mode = 2
+theme_override_font_sizes/font_size = 18
+text = "Global"
+
+[node name="BucketRed" type="Label" parent="BoardFrame/BoardViewportContainer/BoardViewport/World/ChamberLabels"]
+layout_mode = 0
+horizontal_alignment = 1
+vertical_alignment = 1
+autowrap_mode = 2
+theme_override_font_sizes/font_size = 18
+text = "Risk"
+
+[node name="BucketGold" type="Label" parent="BoardFrame/BoardViewportContainer/BoardViewport/World/ChamberLabels"]
+layout_mode = 0
+horizontal_alignment = 1
+vertical_alignment = 1
+autowrap_mode = 2
+theme_override_font_sizes/font_size = 18
+text = "Wildcard"
+
+[node name="Dimmer" type="ColorRect" parent="BoardFrame/Overlay"]
+visible = false
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0.02, 0.03, 0.05, 0.22)

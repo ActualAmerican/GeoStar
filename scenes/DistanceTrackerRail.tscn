@@ -1,0 +1,128 @@
+[gd_scene load_steps=2 format=3 uid="uid://distance_tracker_rail"]
+
+[ext_resource type="Script" path="res://scripts/DistanceTracker.gd" id="1_distance_tracker"]
+
+[node name="DistanceTracker" type="PanelContainer"]
+custom_minimum_size = Vector2(184, 0)
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 3
+script = ExtResource("1_distance_tracker")
+
+[node name="TrackerMargin" type="MarginContainer" parent="."]
+layout_mode = 2
+theme_override_constants/margin_left = 12
+theme_override_constants/margin_top = 12
+theme_override_constants/margin_right = 12
+theme_override_constants/margin_bottom = 12
+
+[node name="TrackerVBox" type="VBoxContainer" parent="TrackerMargin"]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 3
+theme_override_constants/separation = 14
+
+[node name="DistanceLabel" type="Label" parent="TrackerMargin/TrackerVBox"]
+layout_mode = 2
+horizontal_alignment = 1
+text = "0 km"
+
+[node name="BestLabel" type="Label" parent="TrackerMargin/TrackerVBox"]
+layout_mode = 2
+horizontal_alignment = 1
+text = "PB 0 km"
+
+[node name="TrackFrame" type="Control" parent="TrackerMargin/TrackerVBox"]
+custom_minimum_size = Vector2(0, 420)
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 3
+
+[node name="TrackClip" type="Control" parent="TrackerMargin/TrackerVBox/TrackFrame"]
+clip_contents = true
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="BandA" type="ColorRect" parent="TrackerMargin/TrackerVBox/TrackFrame/TrackClip"]
+layout_mode = 0
+color = Color(0.05, 0.07, 0.14, 1)
+
+[node name="BandB" type="ColorRect" parent="TrackerMargin/TrackerVBox/TrackFrame/TrackClip"]
+layout_mode = 0
+color = Color(0.08, 0.05, 0.18, 1)
+
+[node name="BandC" type="ColorRect" parent="TrackerMargin/TrackerVBox/TrackFrame/TrackClip"]
+layout_mode = 0
+color = Color(0.03, 0.03, 0.09, 1)
+
+[node name="BandD" type="ColorRect" parent="TrackerMargin/TrackerVBox/TrackFrame/TrackClip"]
+layout_mode = 0
+color = Color(0.07, 0.03, 0.12, 1)
+
+[node name="AtmosphereHigh" type="ColorRect" parent="TrackerMargin/TrackerVBox/TrackFrame/TrackClip"]
+layout_mode = 0
+color = Color(0.25, 0.36, 0.7, 1)
+
+[node name="AtmosphereLow" type="ColorRect" parent="TrackerMargin/TrackerVBox/TrackFrame/TrackClip"]
+layout_mode = 0
+color = Color(0.55, 0.74, 0.98, 1)
+
+[node name="EarthGlow" type="ColorRect" parent="TrackerMargin/TrackerVBox/TrackFrame/TrackClip"]
+layout_mode = 0
+color = Color(0.92, 0.98, 1, 1)
+
+[node name="StarLabelA" type="Label" parent="TrackerMargin/TrackerVBox/TrackFrame/TrackClip"]
+layout_mode = 0
+text = ".  *   .   *  ."
+horizontal_alignment = 1
+
+[node name="StarLabelB" type="Label" parent="TrackerMargin/TrackerVBox/TrackFrame/TrackClip"]
+layout_mode = 0
+text = "*   .  *   .   *"
+horizontal_alignment = 1
+
+[node name="ShipMarker" type="PanelContainer" parent="TrackerMargin/TrackerVBox/TrackFrame/TrackClip"]
+layout_mode = 0
+
+[node name="MarkerMargin" type="MarginContainer" parent="TrackerMargin/TrackerVBox/TrackFrame/TrackClip/ShipMarker"]
+layout_mode = 2
+theme_override_constants/margin_left = 8
+theme_override_constants/margin_top = 6
+theme_override_constants/margin_right = 8
+theme_override_constants/margin_bottom = 6
+
+[node name="MarkerLabel" type="Label" parent="TrackerMargin/TrackerVBox/TrackFrame/TrackClip/ShipMarker/MarkerMargin"]
+layout_mode = 2
+horizontal_alignment = 1
+text = "SHIP"
+
+[node name="PortraitFrame" type="PanelContainer" parent="TrackerMargin/TrackerVBox"]
+custom_minimum_size = Vector2(0, 110)
+layout_mode = 2
+size_flags_horizontal = 3
+
+[node name="PortraitMargin" type="MarginContainer" parent="TrackerMargin/TrackerVBox/PortraitFrame"]
+layout_mode = 2
+theme_override_constants/margin_left = 12
+theme_override_constants/margin_top = 10
+theme_override_constants/margin_right = 12
+theme_override_constants/margin_bottom = 10
+
+[node name="PortraitVBox" type="VBoxContainer" parent="TrackerMargin/TrackerVBox/PortraitFrame/PortraitMargin"]
+layout_mode = 2
+theme_override_constants/separation = 6
+alignment = 1
+
+[node name="PortraitIcon" type="Label" parent="TrackerMargin/TrackerVBox/PortraitFrame/PortraitMargin/PortraitVBox"]
+layout_mode = 2
+horizontal_alignment = 1
+text = "[  PILOT  ]"
+
+[node name="PortraitLabel" type="Label" parent="TrackerMargin/TrackerVBox/PortraitFrame/PortraitMargin/PortraitVBox"]
+layout_mode = 2
+horizontal_alignment = 1
+text = "Avatar Slot"

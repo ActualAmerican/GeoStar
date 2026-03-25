@@ -1,0 +1,309 @@
+[gd_scene load_steps=6 format=3 uid="uid://main_scene"]
+
+[ext_resource type="Script" path="res://scripts/Main.gd" id="1_main"]
+[ext_resource type="PackedScene" path="res://scenes/PachinkoBoard.tscn" id="2_board"]
+[ext_resource type="PackedScene" path="res://scenes/CubeTransition.tscn" id="3_cube_transition"]
+[ext_resource type="PackedScene" path="res://scenes/SlotReveal.tscn" id="4_slot_reveal"]
+[ext_resource type="PackedScene" path="res://scenes/DistanceTrackerRail.tscn" id="5_distance_tracker"]
+
+[node name="Main" type="Control"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_main")
+
+[node name="Background" type="ColorRect" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0.03, 0.04, 0.08, 1)
+
+[node name="RevealTimer" type="Timer" parent="."]
+one_shot = false
+
+[node name="Shell" type="HBoxContainer" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/separation = 0
+
+[node name="LeftRail" type="MarginContainer" parent="Shell"]
+custom_minimum_size = Vector2(184, 0)
+layout_mode = 2
+theme_override_constants/margin_left = 0
+theme_override_constants/margin_top = 0
+theme_override_constants/margin_right = 0
+theme_override_constants/margin_bottom = 0
+
+[node name="DistanceTracker" parent="Shell/LeftRail" instance=ExtResource("5_distance_tracker")]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 3
+
+[node name="RightStage" type="Control" parent="Shell"]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 3
+
+[node name="StageClip" type="Control" parent="Shell/RightStage"]
+clip_contents = true
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="StagePages" type="Control" parent="Shell/RightStage/StageClip"]
+layout_mode = 0
+
+[node name="PachinkoPage" type="Control" parent="Shell/RightStage/StageClip/StagePages"]
+layout_mode = 0
+
+[node name="PachinkoMargin" type="MarginContainer" parent="Shell/RightStage/StageClip/StagePages/PachinkoPage"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/margin_left = 0
+theme_override_constants/margin_top = 0
+theme_override_constants/margin_right = 0
+theme_override_constants/margin_bottom = 0
+
+[node name="PachinkoVBox" type="VBoxContainer" parent="Shell/RightStage/StageClip/StagePages/PachinkoPage/PachinkoMargin"]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 3
+theme_override_constants/separation = 0
+
+[node name="BoardFrame" type="Control" parent="Shell/RightStage/StageClip/StagePages/PachinkoPage/PachinkoMargin/PachinkoVBox"]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 3
+
+[node name="PachinkoBoard" parent="Shell/RightStage/StageClip/StagePages/PachinkoPage/PachinkoMargin/PachinkoVBox/BoardFrame" instance=ExtResource("2_board")]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="DropControls" type="MarginContainer" parent="Shell/RightStage/StageClip/StagePages/PachinkoPage/PachinkoMargin/PachinkoVBox"]
+layout_mode = 2
+theme_override_constants/margin_left = 16
+theme_override_constants/margin_top = 10
+theme_override_constants/margin_right = 16
+theme_override_constants/margin_bottom = 12
+
+[node name="DropButton" type="Button" parent="Shell/RightStage/StageClip/StagePages/PachinkoPage/PachinkoMargin/PachinkoVBox/DropControls"]
+layout_mode = 2
+custom_minimum_size = Vector2(0, 48)
+text = "Drop"
+
+[node name="RevealPage" type="Control" parent="Shell/RightStage/StageClip/StagePages"]
+layout_mode = 0
+
+[node name="RevealMargin" type="MarginContainer" parent="Shell/RightStage/StageClip/StagePages/RevealPage"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/margin_left = 20
+theme_override_constants/margin_top = 20
+theme_override_constants/margin_right = 20
+theme_override_constants/margin_bottom = 20
+
+[node name="RevealVBox" type="VBoxContainer" parent="Shell/RightStage/StageClip/StagePages/RevealPage/RevealMargin"]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 3
+theme_override_constants/separation = 16
+alignment = 1
+
+[node name="SlotReveal" parent="Shell/RightStage/StageClip/StagePages/RevealPage/RevealMargin/RevealVBox" instance=ExtResource("4_slot_reveal")]
+layout_mode = 2
+size_flags_horizontal = 3
+
+[node name="WagerCard" type="PanelContainer" parent="Shell/RightStage/StageClip/StagePages/RevealPage/RevealMargin/RevealVBox"]
+layout_mode = 2
+size_flags_horizontal = 3
+
+[node name="WagerCardMargin" type="MarginContainer" parent="Shell/RightStage/StageClip/StagePages/RevealPage/RevealMargin/RevealVBox/WagerCard"]
+layout_mode = 2
+theme_override_constants/margin_left = 22
+theme_override_constants/margin_top = 18
+theme_override_constants/margin_right = 22
+theme_override_constants/margin_bottom = 18
+
+[node name="WagerVBox" type="VBoxContainer" parent="Shell/RightStage/StageClip/StagePages/RevealPage/RevealMargin/RevealVBox/WagerCard/WagerCardMargin"]
+layout_mode = 2
+theme_override_constants/separation = 10
+
+[node name="WagerTitle" type="Label" parent="Shell/RightStage/StageClip/StagePages/RevealPage/RevealMargin/RevealVBox/WagerCard/WagerCardMargin/WagerVBox"]
+layout_mode = 2
+horizontal_alignment = 1
+text = "Choose Wager"
+
+[node name="WagerButtons" type="HBoxContainer" parent="Shell/RightStage/StageClip/StagePages/RevealPage/RevealMargin/RevealVBox/WagerCard/WagerCardMargin/WagerVBox"]
+layout_mode = 2
+theme_override_constants/separation = 8
+
+[node name="Wager10Button" type="Button" parent="Shell/RightStage/StageClip/StagePages/RevealPage/RevealMargin/RevealVBox/WagerCard/WagerCardMargin/WagerVBox/WagerButtons"]
+layout_mode = 2
+size_flags_horizontal = 3
+toggle_mode = true
+text = "10%"
+
+[node name="Wager25Button" type="Button" parent="Shell/RightStage/StageClip/StagePages/RevealPage/RevealMargin/RevealVBox/WagerCard/WagerCardMargin/WagerVBox/WagerButtons"]
+layout_mode = 2
+size_flags_horizontal = 3
+toggle_mode = true
+text = "25%"
+
+[node name="Wager50Button" type="Button" parent="Shell/RightStage/StageClip/StagePages/RevealPage/RevealMargin/RevealVBox/WagerCard/WagerCardMargin/WagerVBox/WagerButtons"]
+layout_mode = 2
+size_flags_horizontal = 3
+toggle_mode = true
+text = "50%"
+
+[node name="Wager100Button" type="Button" parent="Shell/RightStage/StageClip/StagePages/RevealPage/RevealMargin/RevealVBox/WagerCard/WagerCardMargin/WagerVBox/WagerButtons"]
+layout_mode = 2
+size_flags_horizontal = 3
+toggle_mode = true
+text = "100%"
+
+[node name="DecisionCard" type="PanelContainer" parent="Shell/RightStage/StageClip/StagePages/RevealPage/RevealMargin/RevealVBox"]
+layout_mode = 2
+size_flags_horizontal = 3
+
+[node name="DecisionCardMargin" type="MarginContainer" parent="Shell/RightStage/StageClip/StagePages/RevealPage/RevealMargin/RevealVBox/DecisionCard"]
+layout_mode = 2
+theme_override_constants/margin_left = 22
+theme_override_constants/margin_top = 18
+theme_override_constants/margin_right = 22
+theme_override_constants/margin_bottom = 18
+
+[node name="DecisionVBox" type="VBoxContainer" parent="Shell/RightStage/StageClip/StagePages/RevealPage/RevealMargin/RevealVBox/DecisionCard/DecisionCardMargin"]
+layout_mode = 2
+theme_override_constants/separation = 10
+
+[node name="DecisionPromptLabel" type="Label" parent="Shell/RightStage/StageClip/StagePages/RevealPage/RevealMargin/RevealVBox/DecisionCard/DecisionCardMargin/DecisionVBox"]
+layout_mode = 2
+horizontal_alignment = 1
+text = ""
+
+[node name="DecisionButtons" type="HBoxContainer" parent="Shell/RightStage/StageClip/StagePages/RevealPage/RevealMargin/RevealVBox/DecisionCard/DecisionCardMargin/DecisionVBox"]
+layout_mode = 2
+theme_override_constants/separation = 8
+
+[node name="PairAButton" type="Button" parent="Shell/RightStage/StageClip/StagePages/RevealPage/RevealMargin/RevealVBox/DecisionCard/DecisionCardMargin/DecisionVBox/DecisionButtons"]
+layout_mode = 2
+size_flags_horizontal = 3
+custom_minimum_size = Vector2(0, 64)
+text = "Pair A"
+
+[node name="PairBButton" type="Button" parent="Shell/RightStage/StageClip/StagePages/RevealPage/RevealMargin/RevealVBox/DecisionCard/DecisionCardMargin/DecisionVBox/DecisionButtons"]
+layout_mode = 2
+size_flags_horizontal = 3
+custom_minimum_size = Vector2(0, 64)
+text = "Pair B"
+
+[node name="CubeTransition" parent="Shell/RightStage/StageClip" instance=ExtResource("3_cube_transition")]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+
+[node name="StageHud" type="MarginContainer" parent="Shell/RightStage"]
+visible = false
+layout_mode = 1
+anchors_preset = 10
+anchor_right = 1.0
+offset_left = 20.0
+offset_top = 16.0
+offset_right = -20.0
+offset_bottom = 60.0
+grow_horizontal = 2
+mouse_filter = 2
+
+[node name="HudRow" type="HBoxContainer" parent="Shell/RightStage/StageHud"]
+layout_mode = 2
+theme_override_constants/separation = 16
+
+[node name="BankLabel" type="Label" parent="Shell/RightStage/StageHud/HudRow"]
+layout_mode = 2
+size_flags_horizontal = 3
+text = "Bank: $100"
+
+[node name="StrikesLabel" type="Label" parent="Shell/RightStage/StageHud/HudRow"]
+layout_mode = 2
+size_flags_horizontal = 3
+horizontal_alignment = 1
+text = "Strikes: 0 / 3"
+
+[node name="BucketLabel" type="Label" parent="Shell/RightStage/StageHud/HudRow"]
+layout_mode = 2
+size_flags_horizontal = 3
+horizontal_alignment = 1
+text = "Bucket: Pending"
+
+[node name="WagerLabel" type="Label" parent="Shell/RightStage/StageHud/HudRow"]
+layout_mode = 2
+size_flags_horizontal = 3
+horizontal_alignment = 2
+text = "Wager: $0"
+
+[node name="StageFooter" type="MarginContainer" parent="Shell/RightStage"]
+layout_mode = 1
+anchors_preset = 12
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 20.0
+offset_top = -70.0
+offset_right = -20.0
+grow_horizontal = 2
+grow_vertical = 0
+mouse_filter = 2
+
+[node name="FooterRow" type="HBoxContainer" parent="Shell/RightStage/StageFooter"]
+layout_mode = 2
+theme_override_constants/separation = 12
+
+[node name="StatusLabel" type="Label" parent="Shell/RightStage/StageFooter/FooterRow"]
+visible = false
+layout_mode = 2
+size_flags_horizontal = 3
+autowrap_mode = 3
+text = "Watch the board intro, then drop a chip when the sweep begins."
+
+[node name="ActionButtons" type="HBoxContainer" parent="Shell/RightStage/StageFooter/FooterRow"]
+layout_mode = 2
+theme_override_constants/separation = 8
+
+[node name="NextRoundButton" type="Button" parent="Shell/RightStage/StageFooter/FooterRow/ActionButtons"]
+visible = false
+layout_mode = 2
+text = "Next Round"
+
+[node name="RestartButton" type="Button" parent="Shell/RightStage/StageFooter/FooterRow/ActionButtons"]
+visible = false
+layout_mode = 2
+text = "Restart Run"
