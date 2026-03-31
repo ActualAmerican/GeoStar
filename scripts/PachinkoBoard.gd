@@ -1,3 +1,4 @@
+@tool
 extends Control
 
 signal bucket_resolved(bucket_name: String)
@@ -61,6 +62,7 @@ const LABEL_IDLE_SCALE: float = 0.035
 const LABEL_IDLE_SPEED: float = 1.6
 
 @onready var background: ColorRect = $BoardFrame/Background
+@onready var editor_preview: Control = $BoardFrame/EditorPreview
 @onready var board_viewport_container: SubViewportContainer = $BoardFrame/BoardViewportContainer
 @onready var board_viewport: SubViewport = $BoardFrame/BoardViewportContainer/BoardViewport
 @onready var world: Node2D = $BoardFrame/BoardViewportContainer/BoardViewport/World
@@ -125,6 +127,8 @@ var outro_camera_position: Vector2 = Vector2.ZERO
 
 func _ready() -> void:
 	rng.randomize()
+	editor_preview.visible = Engine.is_editor_hint()
+	board_viewport_container.visible = not Engine.is_editor_hint()
 	bucket_labels.clear()
 	bucket_labels.append(bucket_green)
 	bucket_labels.append(bucket_blue)
@@ -141,12 +145,18 @@ func _ready() -> void:
 	badge_base_positions.resize(bucket_badges.size())
 	_style_bucket_labels()
 	set_process(true)
-	resized.connect(_rebuild_board)
+	if not resized.is_connected(_rebuild_board):
+		resized.connect(_rebuild_board)
+	if Engine.is_editor_hint():
+		call_deferred("_style_editor_preview")
+		return
 	call_deferred("_rebuild_board")
 	call_deferred("reset_board")
 
 
 func _process(delta: float) -> void:
+	if Engine.is_editor_hint():
+		return
 	_update_preview_chip(delta)
 	_update_camera_follow(delta)
 	_update_bucket_settle()
@@ -234,8 +244,58 @@ func _rebuild_board() -> void:
 	_build_pegs()
 	_build_buckets()
 	_refresh_preview_chip()
-	if not intro_start_requested and board_state == STATE_LOCKED:
+	if not Engine.is_editor_hint() and not intro_start_requested and board_state == STATE_LOCKED:
 		call_deferred("_ensure_intro_started")
+
+
+func _style_editor_preview() -> void:
+	if editor_preview == null:
+		return
+	var preview_chip_node: Label = editor_preview.get_node("PreviewInset/PreviewBoard/PreviewChip") as Label
+	if preview_chip_node != null:
+		preview_chip_node.add_theme_color_override("font_color", Color(0.98, 0.86, 0.34, 1.0))
+	var peg_field: Control = editor_preview.get_node("PreviewInset/PreviewBoard/PreviewPegField") as Control
+	if peg_field != null:
+		for child in peg_field.get_children():
+			var peg_label: Label = child as Label
+			if peg_label != null:
+				peg_label.add_theme_font_size_override("font_size", 34)
+				peg_label.add_theme_color_override("font_color", Color(0.42, 0.78, 0.96, 0.95))
+				peg_label.add_theme_color_override("font_outline_color", Color(0.03, 0.10, 0.18, 0.9))
+				peg_label.add_theme_constant_override("outline_size", 3)
+	var chamber_row: HBoxContainer = editor_preview.get_node("PreviewInset/PreviewBoard/PreviewChamberLabels") as HBoxContainer
+	if chamber_row != null:
+		var titles: Array[String] = ["Easy", "Balanced", "Global", "Risk", "Wildcard"]
+		var accents: Array[Color] = [
+			Color(0.48, 0.90, 0.56, 1.0),
+			Color(0.44, 0.70, 0.98, 1.0),
+			Color(0.78, 0.56, 0.96, 1.0),
+			Color(0.96, 0.48, 0.48, 1.0),
+			Color(0.98, 0.82, 0.38, 1.0),
+		]
+		for i in range(chamber_row.get_child_count()):
+			var chamber: PanelContainer = chamber_row.get_child(i) as PanelContainer
+			if chamber == null:
+				continue
+			var style: StyleBoxFlat = StyleBoxFlat.new()
+			style.bg_color = Color(0.09, 0.12, 0.20, 0.92)
+			style.border_color = accents[i]
+			style.border_width_left = 2
+			style.border_width_top = 2
+			style.border_width_right = 2
+			style.border_width_bottom = 2
+			style.corner_radius_top_left = 9
+			style.corner_radius_top_right = 9
+			style.corner_radius_bottom_left = 9
+			style.corner_radius_bottom_right = 9
+			chamber.add_theme_stylebox_override("panel", style)
+			var title: Label = chamber.get_node("Label") as Label
+			if title != null:
+				title.text = titles[i]
+				title.add_theme_font_size_override("font_size", 18)
+				title.add_theme_color_override("font_color", Color(0.98, 0.99, 1.0, 1.0))
+				title.add_theme_color_override("font_outline_color", Color(0.02, 0.03, 0.06, 0.95))
+				title.add_theme_constant_override("outline_size", 4)
 
 
 func _build_boundaries() -> void:

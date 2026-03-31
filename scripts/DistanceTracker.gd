@@ -1,3 +1,4 @@
+@tool
 extends PanelContainer
 
 const BAND_HEIGHT: float = 120.0
@@ -5,6 +6,8 @@ const EARTH_SECTION_HEIGHT: float = 112.0
 const MARKER_WIDTH: float = 88.0
 const MARKER_HEIGHT: float = 30.0
 const KM_PER_SCROLL_STEP: float = 2200.0
+const EDITOR_PREVIEW_DISTANCE: float = 12450.0
+const EDITOR_PREVIEW_BEST: float = 38200.0
 
 @onready var distance_label: Label = $TrackerMargin/TrackerVBox/DistanceLabel
 @onready var best_label: Label = $TrackerMargin/TrackerVBox/BestLabel
@@ -25,7 +28,8 @@ var personal_best_km: float = 0.0
 
 
 func _ready() -> void:
-	track_clip.resized.connect(_update_visuals)
+	if not track_clip.resized.is_connected(_update_visuals):
+		track_clip.resized.connect(_update_visuals)
 	call_deferred("_update_visuals")
 
 
@@ -45,13 +49,18 @@ func _update_visuals() -> void:
 	var track_size: Vector2 = track_clip.size
 	if track_size.x <= 0.0 or track_size.y <= 0.0:
 		return
-	distance_label.text = "Distance %.0f km" % current_distance_km
-	best_label.text = "PB %.0f km" % personal_best_km
+	var shown_distance: float = current_distance_km
+	var shown_best: float = personal_best_km
+	if Engine.is_editor_hint() and shown_distance <= 0.0 and shown_best <= 0.0:
+		shown_distance = EDITOR_PREVIEW_DISTANCE
+		shown_best = EDITOR_PREVIEW_BEST
+	distance_label.text = "Distance %.0f km" % shown_distance
+	best_label.text = "PB %.0f km" % shown_best
 	var width: float = track_size.x
 	var height: float = track_size.y
 	var top_space_height: float = max(height - EARTH_SECTION_HEIGHT, 1.0)
 	var band_nodes: Array = [band_a, band_b, band_c, band_d]
-	var scroll_offset: float = fmod(current_distance_km / KM_PER_SCROLL_STEP * BAND_HEIGHT, BAND_HEIGHT * band_nodes.size())
+	var scroll_offset: float = fmod(shown_distance / KM_PER_SCROLL_STEP * BAND_HEIGHT, BAND_HEIGHT * band_nodes.size())
 	var total_band_height: float = BAND_HEIGHT * band_nodes.size()
 	for i in range(band_nodes.size()):
 		var band: ColorRect = band_nodes[i] as ColorRect
@@ -73,6 +82,6 @@ func _update_visuals() -> void:
 	ship_marker.size = Vector2(MARKER_WIDTH, MARKER_HEIGHT)
 	var marker_min_y: float = 54.0
 	var marker_max_y: float = height - EARTH_SECTION_HEIGHT - MARKER_HEIGHT * 0.5
-	var marker_progress: float = min(current_distance_km / (KM_PER_SCROLL_STEP * 4.0), 1.0)
+	var marker_progress: float = min(shown_distance / (KM_PER_SCROLL_STEP * 4.0), 1.0)
 	var marker_y: float = lerp(marker_max_y, marker_min_y, marker_progress)
 	ship_marker.position = Vector2((width - MARKER_WIDTH) * 0.5, marker_y)

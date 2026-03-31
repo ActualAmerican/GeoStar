@@ -2,234 +2,506 @@
 
 [ext_resource type="Script" path="res://scripts/SlotReveal.gd" id="1_slot_reveal"]
 
-[node name="SlotReveal" type="PanelContainer"]
+[node name="SlotReveal" type="Control"]
+custom_minimum_size = Vector2(0, 520)
 layout_mode = 2
 size_flags_horizontal = 3
+size_flags_vertical = 3
 script = ExtResource("1_slot_reveal")
 
-[node name="RevealCardMargin" type="MarginContainer" parent="."]
-layout_mode = 2
-theme_override_constants/margin_left = 24
-theme_override_constants/margin_top = 22
-theme_override_constants/margin_right = 24
-theme_override_constants/margin_bottom = 22
+[node name="Backdrop" type="ColorRect" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0.02, 0.03, 0.06, 1)
 
-[node name="RevealVBox" type="VBoxContainer" parent="RevealCardMargin"]
-layout_mode = 2
-theme_override_constants/separation = 16
+[node name="NebulaTop" type="ColorRect" parent="."]
+layout_mode = 1
+anchors_preset = 10
+anchor_right = 1.0
+offset_bottom = 220.0
+grow_horizontal = 2
+color = Color(0.08, 0.11, 0.24, 0.28)
 
-[node name="HeaderLabel" type="Label" parent="RevealCardMargin/RevealVBox"]
-layout_mode = 2
+[node name="StarLayerA" type="Label" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_font_sizes/font_size = 18
+text = ".   *    .      *      .   *      .\n\n      *     .      *      .     *\n\n  *      .     *      .      *\n\n      .     *      .      *     .\n\n .      *      .   *      .    *"
 horizontal_alignment = 1
-text = "Route Slots"
+vertical_alignment = 1
 
-[node name="SummaryLabel" type="Label" parent="RevealCardMargin/RevealVBox"]
-layout_mode = 2
+[node name="StarLayerB" type="Label" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_font_sizes/font_size = 14
+modulate = Color(0.7, 0.84, 1, 0.7)
+text = "    ·       ·        ·       ·\n\n ·      ·       ·       ·\n\n    ·       ·      ·       ·\n\n ·      ·       ·      ·\n\n    ·       ·        ·"
 horizontal_alignment = 1
-text = "Awaiting pachinko result"
+vertical_alignment = 1
 
-[node name="CabinetPanel" type="PanelContainer" parent="RevealCardMargin/RevealVBox"]
+[node name="MachineFrame" type="MarginContainer" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 180.0
+offset_top = 56.0
+offset_right = -180.0
+offset_bottom = -88.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/margin_left = 0
+theme_override_constants/margin_top = 0
+theme_override_constants/margin_right = 0
+theme_override_constants/margin_bottom = 0
+
+[node name="MachineVBox" type="VBoxContainer" parent="MachineFrame"]
 layout_mode = 2
 size_flags_horizontal = 3
+size_flags_vertical = 3
+theme_override_constants/separation = 18
+alignment = 1
 
-[node name="CabinetMargin" type="MarginContainer" parent="RevealCardMargin/RevealVBox/CabinetPanel"]
+[node name="BucketLabel" type="Label" parent="MachineFrame/MachineVBox"]
 layout_mode = 2
-theme_override_constants/margin_left = 18
-theme_override_constants/margin_top = 18
-theme_override_constants/margin_right = 18
-theme_override_constants/margin_bottom = 18
+size_flags_horizontal = 3
+horizontal_alignment = 1
+text = "Risk"
 
-[node name="CabinetVBox" type="VBoxContainer" parent="RevealCardMargin/RevealVBox/CabinetPanel/CabinetMargin"]
+[node name="MachineBody" type="PanelContainer" parent="MachineFrame/MachineVBox"]
 layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 4
+custom_minimum_size = Vector2(0, 360)
+
+[node name="MachineGlow" type="ColorRect" parent="MachineFrame/MachineVBox/MachineBody"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+color = Color(0.80, 0.16, 0.12, 0.18)
+
+[node name="LeftNeon" type="ColorRect" parent="MachineFrame/MachineVBox/MachineBody"]
+layout_mode = 1
+anchors_preset = 7
+anchor_bottom = 1.0
+offset_left = 10.0
+offset_top = 42.0
+offset_right = 24.0
+offset_bottom = -42.0
+grow_vertical = 2
+mouse_filter = 2
+color = Color(0.20, 0.96, 0.44, 0.9)
+
+[node name="RightNeon" type="ColorRect" parent="MachineFrame/MachineVBox/MachineBody"]
+layout_mode = 1
+anchors_preset = 11
+anchor_left = 1.0
+anchor_bottom = 1.0
+offset_left = -24.0
+offset_top = 42.0
+offset_right = -10.0
+offset_bottom = -42.0
+grow_horizontal = 0
+grow_vertical = 2
+mouse_filter = 2
+color = Color(0.20, 0.96, 0.44, 0.9)
+
+[node name="TopLights" type="HBoxContainer" parent="MachineFrame/MachineVBox/MachineBody"]
+layout_mode = 1
+anchors_preset = 10
+anchor_right = 1.0
+offset_left = 14.0
+offset_top = 10.0
+offset_right = -14.0
+offset_bottom = 28.0
+grow_horizontal = 2
+mouse_filter = 2
+theme_override_constants/separation = 8
+
+[node name="Light1" type="ColorRect" parent="MachineFrame/MachineVBox/MachineBody/TopLights"]
+layout_mode = 2
+size_flags_horizontal = 3
+color = Color(1, 0.86, 0.26, 1)
+
+[node name="Light2" type="ColorRect" parent="MachineFrame/MachineVBox/MachineBody/TopLights"]
+layout_mode = 2
+size_flags_horizontal = 3
+color = Color(0.34, 1, 0.50, 1)
+
+[node name="Light3" type="ColorRect" parent="MachineFrame/MachineVBox/MachineBody/TopLights"]
+layout_mode = 2
+size_flags_horizontal = 3
+color = Color(0.30, 0.78, 1, 1)
+
+[node name="Light4" type="ColorRect" parent="MachineFrame/MachineVBox/MachineBody/TopLights"]
+layout_mode = 2
+size_flags_horizontal = 3
+color = Color(1, 0.34, 0.70, 1)
+
+[node name="Light5" type="ColorRect" parent="MachineFrame/MachineVBox/MachineBody/TopLights"]
+layout_mode = 2
+size_flags_horizontal = 3
+color = Color(1, 0.86, 0.26, 1)
+
+[node name="Light6" type="ColorRect" parent="MachineFrame/MachineVBox/MachineBody/TopLights"]
+layout_mode = 2
+size_flags_horizontal = 3
+color = Color(0.34, 1, 0.50, 1)
+
+[node name="Light7" type="ColorRect" parent="MachineFrame/MachineVBox/MachineBody/TopLights"]
+layout_mode = 2
+size_flags_horizontal = 3
+color = Color(0.30, 0.78, 1, 1)
+
+[node name="Light8" type="ColorRect" parent="MachineFrame/MachineVBox/MachineBody/TopLights"]
+layout_mode = 2
+size_flags_horizontal = 3
+color = Color(1, 0.34, 0.70, 1)
+
+[node name="BottomLights" type="HBoxContainer" parent="MachineFrame/MachineVBox/MachineBody"]
+layout_mode = 1
+anchors_preset = 12
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 14.0
+offset_top = -28.0
+offset_right = -14.0
+offset_bottom = -10.0
+grow_horizontal = 2
+grow_vertical = 0
+mouse_filter = 2
+theme_override_constants/separation = 8
+
+[node name="Light1" type="ColorRect" parent="MachineFrame/MachineVBox/MachineBody/BottomLights"]
+layout_mode = 2
+size_flags_horizontal = 3
+color = Color(1, 0.86, 0.26, 1)
+
+[node name="Light2" type="ColorRect" parent="MachineFrame/MachineVBox/MachineBody/BottomLights"]
+layout_mode = 2
+size_flags_horizontal = 3
+color = Color(0.34, 1, 0.50, 1)
+
+[node name="Light3" type="ColorRect" parent="MachineFrame/MachineVBox/MachineBody/BottomLights"]
+layout_mode = 2
+size_flags_horizontal = 3
+color = Color(0.30, 0.78, 1, 1)
+
+[node name="Light4" type="ColorRect" parent="MachineFrame/MachineVBox/MachineBody/BottomLights"]
+layout_mode = 2
+size_flags_horizontal = 3
+color = Color(1, 0.34, 0.70, 1)
+
+[node name="Light5" type="ColorRect" parent="MachineFrame/MachineVBox/MachineBody/BottomLights"]
+layout_mode = 2
+size_flags_horizontal = 3
+color = Color(1, 0.86, 0.26, 1)
+
+[node name="Light6" type="ColorRect" parent="MachineFrame/MachineVBox/MachineBody/BottomLights"]
+layout_mode = 2
+size_flags_horizontal = 3
+color = Color(0.34, 1, 0.50, 1)
+
+[node name="Light7" type="ColorRect" parent="MachineFrame/MachineVBox/MachineBody/BottomLights"]
+layout_mode = 2
+size_flags_horizontal = 3
+color = Color(0.30, 0.78, 1, 1)
+
+[node name="Light8" type="ColorRect" parent="MachineFrame/MachineVBox/MachineBody/BottomLights"]
+layout_mode = 2
+size_flags_horizontal = 3
+color = Color(1, 0.34, 0.70, 1)
+
+[node name="BodyMargin" type="MarginContainer" parent="MachineFrame/MachineVBox/MachineBody"]
+layout_mode = 2
+theme_override_constants/margin_left = 30
+theme_override_constants/margin_top = 26
+theme_override_constants/margin_right = 30
+theme_override_constants/margin_bottom = 26
+
+[node name="BodyVBox" type="VBoxContainer" parent="MachineFrame/MachineVBox/MachineBody/BodyMargin"]
+layout_mode = 2
+size_flags_horizontal = 3
 theme_override_constants/separation = 14
 
-[node name="CabinetStatusLabel" type="Label" parent="RevealCardMargin/RevealVBox/CabinetPanel/CabinetMargin/CabinetVBox"]
+[node name="PassLabel" type="Label" parent="MachineFrame/MachineVBox/MachineBody/BodyMargin/BodyVBox"]
 layout_mode = 2
 horizontal_alignment = 1
-text = "Press Spin to resolve the matchup."
+text = "PASS 1 / 2"
 
-[node name="MachineFrame" type="PanelContainer" parent="RevealCardMargin/RevealVBox/CabinetPanel/CabinetMargin/CabinetVBox"]
+[node name="ReelWindow" type="PanelContainer" parent="MachineFrame/MachineVBox/MachineBody/BodyMargin/BodyVBox"]
 layout_mode = 2
 size_flags_horizontal = 3
 
-[node name="MachineMargin" type="MarginContainer" parent="RevealCardMargin/RevealVBox/CabinetPanel/CabinetMargin/CabinetVBox/MachineFrame"]
+[node name="ReelWindowMargin" type="MarginContainer" parent="MachineFrame/MachineVBox/MachineBody/BodyMargin/BodyVBox/ReelWindow"]
 layout_mode = 2
 theme_override_constants/margin_left = 16
-theme_override_constants/margin_top = 18
+theme_override_constants/margin_top = 16
 theme_override_constants/margin_right = 16
-theme_override_constants/margin_bottom = 18
+theme_override_constants/margin_bottom = 16
 
-[node name="MachineVBox" type="VBoxContainer" parent="RevealCardMargin/RevealVBox/CabinetPanel/CabinetMargin/CabinetVBox/MachineFrame/MachineMargin"]
+[node name="ReelRow" type="HBoxContainer" parent="MachineFrame/MachineVBox/MachineBody/BodyMargin/BodyVBox/ReelWindow/ReelWindowMargin"]
 layout_mode = 2
-theme_override_constants/separation = 14
+size_flags_horizontal = 3
+theme_override_constants/separation = 8
 
-[node name="CabinetHeader" type="Label" parent="RevealCardMargin/RevealVBox/CabinetPanel/CabinetMargin/CabinetVBox/MachineFrame/MachineMargin/MachineVBox"]
-layout_mode = 2
-horizontal_alignment = 1
-text = "BUCKET SLOT CABINET"
-
-[node name="SharedReels" type="HBoxContainer" parent="RevealCardMargin/RevealVBox/CabinetPanel/CabinetMargin/CabinetVBox/MachineFrame/MachineMargin/MachineVBox"]
-layout_mode = 2
-theme_override_constants/separation = 10
-
-[node name="ReelLeft" type="PanelContainer" parent="RevealCardMargin/RevealVBox/CabinetPanel/CabinetMargin/CabinetVBox/MachineFrame/MachineMargin/MachineVBox/SharedReels"]
+[node name="ReelLeft" type="PanelContainer" parent="MachineFrame/MachineVBox/MachineBody/BodyMargin/BodyVBox/ReelWindow/ReelWindowMargin/ReelRow"]
 layout_mode = 2
 size_flags_horizontal = 3
 
-[node name="Margin" type="MarginContainer" parent="RevealCardMargin/RevealVBox/CabinetPanel/CabinetMargin/CabinetVBox/MachineFrame/MachineMargin/MachineVBox/SharedReels/ReelLeft"]
+[node name="Margin" type="MarginContainer" parent="MachineFrame/MachineVBox/MachineBody/BodyMargin/BodyVBox/ReelWindow/ReelWindowMargin/ReelRow/ReelLeft"]
 layout_mode = 2
 theme_override_constants/margin_left = 10
-theme_override_constants/margin_top = 14
+theme_override_constants/margin_top = 12
 theme_override_constants/margin_right = 10
-theme_override_constants/margin_bottom = 14
+theme_override_constants/margin_bottom = 12
 
-[node name="VBox" type="VBoxContainer" parent="RevealCardMargin/RevealVBox/CabinetPanel/CabinetMargin/CabinetVBox/MachineFrame/MachineMargin/MachineVBox/SharedReels/ReelLeft/Margin"]
+[node name="VBox" type="VBoxContainer" parent="MachineFrame/MachineVBox/MachineBody/BodyMargin/BodyVBox/ReelWindow/ReelWindowMargin/ReelRow/ReelLeft/Margin"]
 layout_mode = 2
 theme_override_constants/separation = 6
 
-[node name="Title" type="Label" parent="RevealCardMargin/RevealVBox/CabinetPanel/CabinetMargin/CabinetVBox/MachineFrame/MachineMargin/MachineVBox/SharedReels/ReelLeft/Margin/VBox"]
+[node name="Title" type="Label" parent="MachineFrame/MachineVBox/MachineBody/BodyMargin/BodyVBox/ReelWindow/ReelWindowMargin/ReelRow/ReelLeft/Margin/VBox"]
 layout_mode = 2
 horizontal_alignment = 1
 text = "Style"
 
-[node name="Value" type="Label" parent="RevealCardMargin/RevealVBox/CabinetPanel/CabinetMargin/CabinetVBox/MachineFrame/MachineMargin/MachineVBox/SharedReels/ReelLeft/Margin/VBox"]
+[node name="Value" type="Label" parent="MachineFrame/MachineVBox/MachineBody/BodyMargin/BodyVBox/ReelWindow/ReelWindowMargin/ReelRow/ReelLeft/Margin/VBox"]
 layout_mode = 2
+custom_minimum_size = Vector2(0, 72)
 horizontal_alignment = 1
+vertical_alignment = 1
+autowrap_mode = 3
 text = "--"
 
-[node name="ReelMiddle" type="PanelContainer" parent="RevealCardMargin/RevealVBox/CabinetPanel/CabinetMargin/CabinetVBox/MachineFrame/MachineMargin/MachineVBox/SharedReels"]
+[node name="ReelMiddle" type="PanelContainer" parent="MachineFrame/MachineVBox/MachineBody/BodyMargin/BodyVBox/ReelWindow/ReelWindowMargin/ReelRow"]
 layout_mode = 2
 size_flags_horizontal = 3
 
-[node name="Margin" type="MarginContainer" parent="RevealCardMargin/RevealVBox/CabinetPanel/CabinetMargin/CabinetVBox/MachineFrame/MachineMargin/MachineVBox/SharedReels/ReelMiddle"]
+[node name="Margin" type="MarginContainer" parent="MachineFrame/MachineVBox/MachineBody/BodyMargin/BodyVBox/ReelWindow/ReelWindowMargin/ReelRow/ReelMiddle"]
 layout_mode = 2
 theme_override_constants/margin_left = 10
-theme_override_constants/margin_top = 14
+theme_override_constants/margin_top = 12
 theme_override_constants/margin_right = 10
-theme_override_constants/margin_bottom = 14
+theme_override_constants/margin_bottom = 12
 
-[node name="VBox" type="VBoxContainer" parent="RevealCardMargin/RevealVBox/CabinetPanel/CabinetMargin/CabinetVBox/MachineFrame/MachineMargin/MachineVBox/SharedReels/ReelMiddle/Margin"]
+[node name="VBox" type="VBoxContainer" parent="MachineFrame/MachineVBox/MachineBody/BodyMargin/BodyVBox/ReelWindow/ReelWindowMargin/ReelRow/ReelMiddle/Margin"]
 layout_mode = 2
 theme_override_constants/separation = 6
 
-[node name="Title" type="Label" parent="RevealCardMargin/RevealVBox/CabinetPanel/CabinetMargin/CabinetVBox/MachineFrame/MachineMargin/MachineVBox/SharedReels/ReelMiddle/Margin/VBox"]
+[node name="Title" type="Label" parent="MachineFrame/MachineVBox/MachineBody/BodyMargin/BodyVBox/ReelWindow/ReelWindowMargin/ReelRow/ReelMiddle/Margin/VBox"]
 layout_mode = 2
 horizontal_alignment = 1
-text = "Pair A"
+text = "Origin"
 
-[node name="Value" type="Label" parent="RevealCardMargin/RevealVBox/CabinetPanel/CabinetMargin/CabinetVBox/MachineFrame/MachineMargin/MachineVBox/SharedReels/ReelMiddle/Margin/VBox"]
+[node name="Value" type="Label" parent="MachineFrame/MachineVBox/MachineBody/BodyMargin/BodyVBox/ReelWindow/ReelWindowMargin/ReelRow/ReelMiddle/Margin/VBox"]
 layout_mode = 2
+custom_minimum_size = Vector2(0, 72)
 horizontal_alignment = 1
+vertical_alignment = 1
+autowrap_mode = 3
 text = "--"
 
-[node name="ReelRight" type="PanelContainer" parent="RevealCardMargin/RevealVBox/CabinetPanel/CabinetMargin/CabinetVBox/MachineFrame/MachineMargin/MachineVBox/SharedReels"]
+[node name="ReelRight" type="PanelContainer" parent="MachineFrame/MachineVBox/MachineBody/BodyMargin/BodyVBox/ReelWindow/ReelWindowMargin/ReelRow"]
 layout_mode = 2
 size_flags_horizontal = 3
 
-[node name="Margin" type="MarginContainer" parent="RevealCardMargin/RevealVBox/CabinetPanel/CabinetMargin/CabinetVBox/MachineFrame/MachineMargin/MachineVBox/SharedReels/ReelRight"]
+[node name="Margin" type="MarginContainer" parent="MachineFrame/MachineVBox/MachineBody/BodyMargin/BodyVBox/ReelWindow/ReelWindowMargin/ReelRow/ReelRight"]
 layout_mode = 2
 theme_override_constants/margin_left = 10
-theme_override_constants/margin_top = 14
+theme_override_constants/margin_top = 12
 theme_override_constants/margin_right = 10
-theme_override_constants/margin_bottom = 14
+theme_override_constants/margin_bottom = 12
 
-[node name="VBox" type="VBoxContainer" parent="RevealCardMargin/RevealVBox/CabinetPanel/CabinetMargin/CabinetVBox/MachineFrame/MachineMargin/MachineVBox/SharedReels/ReelRight/Margin"]
+[node name="VBox" type="VBoxContainer" parent="MachineFrame/MachineVBox/MachineBody/BodyMargin/BodyVBox/ReelWindow/ReelWindowMargin/ReelRow/ReelRight/Margin"]
 layout_mode = 2
 theme_override_constants/separation = 6
 
-[node name="Title" type="Label" parent="RevealCardMargin/RevealVBox/CabinetPanel/CabinetMargin/CabinetVBox/MachineFrame/MachineMargin/MachineVBox/SharedReels/ReelRight/Margin/VBox"]
+[node name="Title" type="Label" parent="MachineFrame/MachineVBox/MachineBody/BodyMargin/BodyVBox/ReelWindow/ReelWindowMargin/ReelRow/ReelRight/Margin/VBox"]
 layout_mode = 2
 horizontal_alignment = 1
-text = "Pair B"
+text = "Destination"
 
-[node name="Value" type="Label" parent="RevealCardMargin/RevealVBox/CabinetPanel/CabinetMargin/CabinetVBox/MachineFrame/MachineMargin/MachineVBox/SharedReels/ReelRight/Margin/VBox"]
+[node name="Value" type="Label" parent="MachineFrame/MachineVBox/MachineBody/BodyMargin/BodyVBox/ReelWindow/ReelWindowMargin/ReelRow/ReelRight/Margin/VBox"]
 layout_mode = 2
+custom_minimum_size = Vector2(0, 72)
 horizontal_alignment = 1
+vertical_alignment = 1
+autowrap_mode = 3
 text = "--"
 
-[node name="ResultRow" type="HBoxContainer" parent="RevealCardMargin/RevealVBox/CabinetPanel/CabinetMargin/CabinetVBox/MachineFrame/MachineMargin/MachineVBox"]
+[node name="StatusLabel" type="Label" parent="MachineFrame/MachineVBox/MachineBody/BodyMargin/BodyVBox"]
 layout_mode = 2
-theme_override_constants/separation = 12
+horizontal_alignment = 1
+text = "Press Spin to load Pair A."
 
-[node name="PairAPanel" type="PanelContainer" parent="RevealCardMargin/RevealVBox/CabinetPanel/CabinetMargin/CabinetVBox/MachineFrame/MachineMargin/MachineVBox/ResultRow"]
+[node name="ResultPanels" type="HBoxContainer" parent="MachineFrame/MachineVBox/MachineBody/BodyMargin/BodyVBox"]
+layout_mode = 2
+theme_override_constants/separation = 14
+
+[node name="PairAPanel" type="PanelContainer" parent="MachineFrame/MachineVBox/MachineBody/BodyMargin/BodyVBox/ResultPanels"]
 layout_mode = 2
 size_flags_horizontal = 3
 
-[node name="Margin" type="MarginContainer" parent="RevealCardMargin/RevealVBox/CabinetPanel/CabinetMargin/CabinetVBox/MachineFrame/MachineMargin/MachineVBox/ResultRow/PairAPanel"]
+[node name="Margin" type="MarginContainer" parent="MachineFrame/MachineVBox/MachineBody/BodyMargin/BodyVBox/ResultPanels/PairAPanel"]
 layout_mode = 2
 theme_override_constants/margin_left = 12
-theme_override_constants/margin_top = 12
+theme_override_constants/margin_top = 10
 theme_override_constants/margin_right = 12
-theme_override_constants/margin_bottom = 12
+theme_override_constants/margin_bottom = 10
 
-[node name="VBox" type="VBoxContainer" parent="RevealCardMargin/RevealVBox/CabinetPanel/CabinetMargin/CabinetVBox/MachineFrame/MachineMargin/MachineVBox/ResultRow/PairAPanel/Margin"]
+[node name="VBox" type="VBoxContainer" parent="MachineFrame/MachineVBox/MachineBody/BodyMargin/BodyVBox/ResultPanels/PairAPanel/Margin"]
 layout_mode = 2
-theme_override_constants/separation = 8
+theme_override_constants/separation = 6
 
-[node name="Title" type="Label" parent="RevealCardMargin/RevealVBox/CabinetPanel/CabinetMargin/CabinetVBox/MachineFrame/MachineMargin/MachineVBox/ResultRow/PairAPanel/Margin/VBox"]
-layout_mode = 2
-horizontal_alignment = 1
-text = "Pair A Window"
-
-[node name="Value" type="Label" parent="RevealCardMargin/RevealVBox/CabinetPanel/CabinetMargin/CabinetVBox/MachineFrame/MachineMargin/MachineVBox/ResultRow/PairAPanel/Margin/VBox"]
+[node name="Title" type="Label" parent="MachineFrame/MachineVBox/MachineBody/BodyMargin/BodyVBox/ResultPanels/PairAPanel/Margin/VBox"]
 layout_mode = 2
 horizontal_alignment = 1
+text = "PAIR A"
+
+[node name="Value" type="Label" parent="MachineFrame/MachineVBox/MachineBody/BodyMargin/BodyVBox/ResultPanels/PairAPanel/Margin/VBox"]
+layout_mode = 2
+custom_minimum_size = Vector2(0, 62)
+horizontal_alignment = 1
+vertical_alignment = 1
 autowrap_mode = 3
-text = "Pending"
+text = "Awaiting pass 1"
 
-[node name="PairBPanel" type="PanelContainer" parent="RevealCardMargin/RevealVBox/CabinetPanel/CabinetMargin/CabinetVBox/MachineFrame/MachineMargin/MachineVBox/ResultRow"]
+[node name="PairBPanel" type="PanelContainer" parent="MachineFrame/MachineVBox/MachineBody/BodyMargin/BodyVBox/ResultPanels"]
 layout_mode = 2
 size_flags_horizontal = 3
 
-[node name="Margin" type="MarginContainer" parent="RevealCardMargin/RevealVBox/CabinetPanel/CabinetMargin/CabinetVBox/MachineFrame/MachineMargin/MachineVBox/ResultRow/PairBPanel"]
+[node name="Margin" type="MarginContainer" parent="MachineFrame/MachineVBox/MachineBody/BodyMargin/BodyVBox/ResultPanels/PairBPanel"]
 layout_mode = 2
 theme_override_constants/margin_left = 12
-theme_override_constants/margin_top = 12
+theme_override_constants/margin_top = 10
 theme_override_constants/margin_right = 12
-theme_override_constants/margin_bottom = 12
+theme_override_constants/margin_bottom = 10
 
-[node name="VBox" type="VBoxContainer" parent="RevealCardMargin/RevealVBox/CabinetPanel/CabinetMargin/CabinetVBox/MachineFrame/MachineMargin/MachineVBox/ResultRow/PairBPanel/Margin"]
+[node name="VBox" type="VBoxContainer" parent="MachineFrame/MachineVBox/MachineBody/BodyMargin/BodyVBox/ResultPanels/PairBPanel/Margin"]
 layout_mode = 2
-theme_override_constants/separation = 8
+theme_override_constants/separation = 6
 
-[node name="Title" type="Label" parent="RevealCardMargin/RevealVBox/CabinetPanel/CabinetMargin/CabinetVBox/MachineFrame/MachineMargin/MachineVBox/ResultRow/PairBPanel/Margin/VBox"]
-layout_mode = 2
-horizontal_alignment = 1
-text = "Pair B Window"
-
-[node name="Value" type="Label" parent="RevealCardMargin/RevealVBox/CabinetPanel/CabinetMargin/CabinetVBox/MachineFrame/MachineMargin/MachineVBox/ResultRow/PairBPanel/Margin/VBox"]
+[node name="Title" type="Label" parent="MachineFrame/MachineVBox/MachineBody/BodyMargin/BodyVBox/ResultPanels/PairBPanel/Margin/VBox"]
 layout_mode = 2
 horizontal_alignment = 1
+text = "PAIR B"
+
+[node name="Value" type="Label" parent="MachineFrame/MachineVBox/MachineBody/BodyMargin/BodyVBox/ResultPanels/PairBPanel/Margin/VBox"]
+layout_mode = 2
+custom_minimum_size = Vector2(0, 62)
+horizontal_alignment = 1
+vertical_alignment = 1
 autowrap_mode = 3
-text = "Pending"
+text = "Awaiting pass 2"
 
-[node name="ControlsRow" type="HBoxContainer" parent="RevealCardMargin/RevealVBox/CabinetPanel/CabinetMargin/CabinetVBox"]
+[node name="ControlsRow" type="HBoxContainer" parent="MachineFrame/MachineVBox/MachineBody/BodyMargin/BodyVBox"]
 layout_mode = 2
 theme_override_constants/separation = 10
 
-[node name="SpinButton" type="Button" parent="RevealCardMargin/RevealVBox/CabinetPanel/CabinetMargin/CabinetVBox/ControlsRow"]
+[node name="SpinButton" type="Button" parent="MachineFrame/MachineVBox/MachineBody/BodyMargin/BodyVBox/ControlsRow"]
 layout_mode = 2
 size_flags_horizontal = 3
 custom_minimum_size = Vector2(0, 54)
 text = "Spin"
 
-[node name="StopLeftButton" type="Button" parent="RevealCardMargin/RevealVBox/CabinetPanel/CabinetMargin/CabinetVBox/ControlsRow"]
+[node name="StopLeftButton" type="Button" parent="MachineFrame/MachineVBox/MachineBody/BodyMargin/BodyVBox/ControlsRow"]
 layout_mode = 2
 size_flags_horizontal = 3
 custom_minimum_size = Vector2(0, 54)
 text = "Stop Left"
 
-[node name="StopMiddleButton" type="Button" parent="RevealCardMargin/RevealVBox/CabinetPanel/CabinetMargin/CabinetVBox/ControlsRow"]
+[node name="StopMiddleButton" type="Button" parent="MachineFrame/MachineVBox/MachineBody/BodyMargin/BodyVBox/ControlsRow"]
 layout_mode = 2
 size_flags_horizontal = 3
 custom_minimum_size = Vector2(0, 54)
-text = "Stop Middle"
+text = "Stop Mid"
 
-[node name="StopRightButton" type="Button" parent="RevealCardMargin/RevealVBox/CabinetPanel/CabinetMargin/CabinetVBox/ControlsRow"]
+[node name="StopRightButton" type="Button" parent="MachineFrame/MachineVBox/MachineBody/BodyMargin/BodyVBox/ControlsRow"]
 layout_mode = 2
 size_flags_horizontal = 3
 custom_minimum_size = Vector2(0, 54)
 text = "Stop Right"
+
+[node name="FooterLabel" type="Label" parent="MachineFrame/MachineVBox"]
+layout_mode = 2
+horizontal_alignment = 1
+text = "Bucket route console online"
+
+[node name="Reticle" type="Control" parent="."]
+layout_mode = 0
+mouse_filter = 2
+offset_left = 200.0
+offset_top = 200.0
+offset_right = 260.0
+offset_bottom = 260.0
+
+[node name="Ring" type="Label" parent="Reticle"]
+layout_mode = 1
+mouse_filter = 2
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -18.0
+offset_top = -18.0
+offset_right = 18.0
+offset_bottom = 18.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_font_sizes/font_size = 32
+text = "◉"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="HLine" type="ColorRect" parent="Reticle"]
+layout_mode = 1
+mouse_filter = 2
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -22.0
+offset_top = -1.5
+offset_right = 22.0
+offset_bottom = 1.5
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0.85, 0.34, 0.94, 0.9)
+
+[node name="VLine" type="ColorRect" parent="Reticle"]
+layout_mode = 1
+mouse_filter = 2
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -1.5
+offset_top = -22.0
+offset_right = 1.5
+offset_bottom = 22.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0.85, 0.34, 0.94, 0.9)
 
 [node name="SpinTimer" type="Timer" parent="."]
 one_shot = false

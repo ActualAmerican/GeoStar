@@ -1,0 +1,167 @@
+[gd_scene load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/DecisionScene.gd" id="1_decision"]
+
+[node name="DecisionScene" type="Control"]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 3
+script = ExtResource("1_decision")
+
+[node name="Backdrop" type="ColorRect" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0.02, 0.03, 0.06, 1)
+
+[node name="Starfield" type="Label" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+text = ".      *      .       *      .\n\n   *      .      *      .\n\n .      *      .      *      ."
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="StageMargin" type="MarginContainer" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 28.0
+offset_top = 28.0
+offset_right = -28.0
+offset_bottom = -28.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="StageVBox" type="VBoxContainer" parent="StageMargin"]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 3
+theme_override_constants/separation = 18
+alignment = 1
+
+[node name="PromptLabel" type="Label" parent="StageMargin/StageVBox"]
+layout_mode = 2
+horizontal_alignment = 1
+text = "Which pair is farther apart?"
+
+[node name="AsteroidPanel" type="PanelContainer" parent="StageMargin/StageVBox"]
+layout_mode = 2
+size_flags_horizontal = 4
+custom_minimum_size = Vector2(0, 210)
+
+[node name="AsteroidMargin" type="MarginContainer" parent="StageMargin/StageVBox/AsteroidPanel"]
+layout_mode = 2
+theme_override_constants/margin_left = 20
+theme_override_constants/margin_top = 20
+theme_override_constants/margin_right = 20
+theme_override_constants/margin_bottom = 20
+
+[node name="AsteroidLabel" type="Label" parent="StageMargin/StageVBox/AsteroidPanel/AsteroidMargin"]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 3
+horizontal_alignment = 1
+vertical_alignment = 1
+text = "INCOMING ASTEROID"
+
+[node name="ChoiceRow" type="HBoxContainer" parent="StageMargin/StageVBox"]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_constants/separation = 16
+
+[node name="WagerPanel" type="PanelContainer" parent="StageMargin/StageVBox"]
+layout_mode = 2
+size_flags_horizontal = 3
+
+[node name="WagerMargin" type="MarginContainer" parent="StageMargin/StageVBox/WagerPanel"]
+layout_mode = 2
+theme_override_constants/margin_left = 18
+theme_override_constants/margin_top = 12
+theme_override_constants/margin_right = 18
+theme_override_constants/margin_bottom = 12
+
+[node name="WagerVBox" type="VBoxContainer" parent="StageMargin/StageVBox/WagerPanel/WagerMargin"]
+layout_mode = 2
+theme_override_constants/separation = 8
+
+[node name="WagerLabel" type="Label" parent="StageMargin/StageVBox/WagerPanel/WagerMargin/WagerVBox"]
+layout_mode = 2
+horizontal_alignment = 1
+text = "Choose Wager"
+
+[node name="WagerButtons" type="HBoxContainer" parent="StageMargin/StageVBox/WagerPanel/WagerMargin/WagerVBox"]
+layout_mode = 2
+theme_override_constants/separation = 8
+
+[node name="Wager10Button" type="Button" parent="StageMargin/StageVBox/WagerPanel/WagerMargin/WagerVBox/WagerButtons"]
+layout_mode = 2
+size_flags_horizontal = 3
+toggle_mode = true
+text = "10%"
+
+[node name="Wager25Button" type="Button" parent="StageMargin/StageVBox/WagerPanel/WagerMargin/WagerVBox/WagerButtons"]
+layout_mode = 2
+size_flags_horizontal = 3
+toggle_mode = true
+text = "25%"
+
+[node name="Wager50Button" type="Button" parent="StageMargin/StageVBox/WagerPanel/WagerMargin/WagerVBox/WagerButtons"]
+layout_mode = 2
+size_flags_horizontal = 3
+toggle_mode = true
+text = "50%"
+
+[node name="Wager100Button" type="Button" parent="StageMargin/StageVBox/WagerPanel/WagerMargin/WagerVBox/WagerButtons"]
+layout_mode = 2
+size_flags_horizontal = 3
+toggle_mode = true
+text = "100%"
+
+[node name="PairAButton" type="Button" parent="StageMargin/StageVBox/ChoiceRow"]
+layout_mode = 2
+size_flags_horizontal = 3
+custom_minimum_size = Vector2(0, 92)
+text = "Pair A"
+
+[node name="PairBButton" type="Button" parent="StageMargin/StageVBox/ChoiceRow"]
+layout_mode = 2
+size_flags_horizontal = 3
+custom_minimum_size = Vector2(0, 92)
+text = "Pair B"
+
+[node name="FeedbackPanel" type="PanelContainer" parent="StageMargin/StageVBox"]
+layout_mode = 2
+size_flags_horizontal = 3
+
+[node name="FeedbackMargin" type="MarginContainer" parent="StageMargin/StageVBox/FeedbackPanel"]
+layout_mode = 2
+theme_override_constants/margin_left = 18
+theme_override_constants/margin_top = 14
+theme_override_constants/margin_right = 18
+theme_override_constants/margin_bottom = 14
+
+[node name="FeedbackVBox" type="VBoxContainer" parent="StageMargin/StageVBox/FeedbackPanel/FeedbackMargin"]
+layout_mode = 2
+theme_override_constants/separation = 8
+
+[node name="OutcomeLabel" type="Label" parent="StageMargin/StageVBox/FeedbackPanel/FeedbackMargin/FeedbackVBox"]
+layout_mode = 2
+horizontal_alignment = 1
+text = "Awaiting targeting solution"
+
+[node name="DistancesLabel" type="Label" parent="StageMargin/StageVBox/FeedbackPanel/FeedbackMargin/FeedbackVBox"]
+layout_mode = 2
+horizontal_alignment = 1
+autowrap_mode = 3
+text = "Pair A: -- km\nPair B: -- km"
+
+[node name="ResultTimer" type="Timer" parent="."]
+one_shot = true

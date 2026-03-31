@@ -5,7 +5,14 @@
 [node name="PachinkoBoard" type="Control"]
 clip_contents = true
 custom_minimum_size = Vector2(0, 560)
-layout_mode = 2
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_right = 1080.0
+offset_bottom = 640.0
+grow_horizontal = 2
+grow_vertical = 2
 size_flags_horizontal = 3
 size_flags_vertical = 3
 script = ExtResource("1_board_script")
@@ -27,7 +34,270 @@ grow_horizontal = 2
 grow_vertical = 2
 color = Color(0.05, 0.07, 0.11, 1)
 
+[node name="EditorPreview" type="Control" parent="BoardFrame"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+
+[node name="PreviewInset" type="MarginContainer" parent="BoardFrame/EditorPreview"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 26.0
+offset_top = 16.0
+offset_right = -26.0
+offset_bottom = -18.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/margin_left = 0
+theme_override_constants/margin_top = 0
+theme_override_constants/margin_right = 0
+theme_override_constants/margin_bottom = 0
+
+[node name="PreviewBoard" type="Control" parent="BoardFrame/EditorPreview/PreviewInset"]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 3
+
+[node name="PreviewLeftWall" type="ColorRect" parent="BoardFrame/EditorPreview/PreviewInset/PreviewBoard"]
+layout_mode = 1
+anchors_preset = 3
+anchor_bottom = 1.0
+offset_right = 14.0
+grow_vertical = 2
+color = Color(0.84, 0.88, 0.98, 1)
+
+[node name="PreviewRightWall" type="ColorRect" parent="BoardFrame/EditorPreview/PreviewInset/PreviewBoard"]
+layout_mode = 1
+anchors_preset = 6
+anchor_left = 1.0
+anchor_top = 0.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -14.0
+grow_horizontal = 0
+grow_vertical = 2
+color = Color(0.84, 0.88, 0.98, 1)
+
+[node name="PreviewFloor" type="ColorRect" parent="BoardFrame/EditorPreview/PreviewInset/PreviewBoard"]
+layout_mode = 1
+anchors_preset = 12
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_top = -14.0
+grow_horizontal = 2
+grow_vertical = 0
+color = Color(0.84, 0.88, 0.98, 1)
+
+[node name="PreviewDividers" type="Control" parent="BoardFrame/EditorPreview/PreviewInset/PreviewBoard"]
+layout_mode = 1
+anchors_preset = 12
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_top = -122.0
+grow_horizontal = 2
+grow_vertical = 0
+mouse_filter = 2
+
+[node name="DividerA" type="ColorRect" parent="BoardFrame/EditorPreview/PreviewInset/PreviewBoard/PreviewDividers"]
+layout_mode = 1
+anchors_preset = 3
+anchor_left = 0.2
+anchor_right = 0.2
+anchor_bottom = 1.0
+offset_left = -5.0
+offset_right = 5.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0.68, 0.74, 0.9, 1)
+
+[node name="DividerB" type="ColorRect" parent="BoardFrame/EditorPreview/PreviewInset/PreviewBoard/PreviewDividers"]
+layout_mode = 1
+anchors_preset = 3
+anchor_left = 0.4
+anchor_right = 0.4
+anchor_bottom = 1.0
+offset_left = -5.0
+offset_right = 5.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0.68, 0.74, 0.9, 1)
+
+[node name="DividerC" type="ColorRect" parent="BoardFrame/EditorPreview/PreviewInset/PreviewBoard/PreviewDividers"]
+layout_mode = 1
+anchors_preset = 3
+anchor_left = 0.6
+anchor_right = 0.6
+anchor_bottom = 1.0
+offset_left = -5.0
+offset_right = 5.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0.68, 0.74, 0.9, 1)
+
+[node name="DividerD" type="ColorRect" parent="BoardFrame/EditorPreview/PreviewInset/PreviewBoard/PreviewDividers"]
+layout_mode = 1
+anchors_preset = 3
+anchor_left = 0.8
+anchor_right = 0.8
+anchor_bottom = 1.0
+offset_left = -5.0
+offset_right = 5.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0.68, 0.74, 0.9, 1)
+
+[node name="PreviewPegField" type="Control" parent="BoardFrame/EditorPreview/PreviewInset/PreviewBoard"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 30.0
+offset_top = 34.0
+offset_right = -30.0
+offset_bottom = -150.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+
+[node name="PegRow1" type="Label" parent="BoardFrame/EditorPreview/PreviewInset/PreviewBoard/PreviewPegField"]
+layout_mode = 1
+anchors_preset = 10
+anchor_right = 1.0
+offset_top = 14.0
+offset_bottom = 54.0
+grow_horizontal = 2
+horizontal_alignment = 1
+text = "★      ★      ★      ★      ★"
+
+[node name="PegRow2" type="Label" parent="BoardFrame/EditorPreview/PreviewInset/PreviewBoard/PreviewPegField"]
+layout_mode = 1
+anchors_preset = 10
+anchor_right = 1.0
+offset_top = 78.0
+offset_bottom = 118.0
+grow_horizontal = 2
+horizontal_alignment = 1
+text = "   ★      ★      ★      ★   "
+
+[node name="PegRow3" type="Label" parent="BoardFrame/EditorPreview/PreviewInset/PreviewBoard/PreviewPegField"]
+layout_mode = 1
+anchors_preset = 10
+anchor_right = 1.0
+offset_top = 142.0
+offset_bottom = 182.0
+grow_horizontal = 2
+horizontal_alignment = 1
+text = "★      ★      ★      ★      ★"
+
+[node name="PegRow4" type="Label" parent="BoardFrame/EditorPreview/PreviewInset/PreviewBoard/PreviewPegField"]
+layout_mode = 1
+anchors_preset = 10
+anchor_right = 1.0
+offset_top = 206.0
+offset_bottom = 246.0
+grow_horizontal = 2
+horizontal_alignment = 1
+text = "   ★      ★      ★      ★   "
+
+[node name="PegRow5" type="Label" parent="BoardFrame/EditorPreview/PreviewInset/PreviewBoard/PreviewPegField"]
+layout_mode = 1
+anchors_preset = 10
+anchor_right = 1.0
+offset_top = 270.0
+offset_bottom = 310.0
+grow_horizontal = 2
+horizontal_alignment = 1
+text = "★      ★      ★      ★      ★"
+
+[node name="PreviewChip" type="Label" parent="BoardFrame/EditorPreview/PreviewInset/PreviewBoard"]
+layout_mode = 1
+anchors_preset = 10
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = 168.0
+offset_top = 24.0
+offset_right = 208.0
+offset_bottom = 64.0
+grow_horizontal = 2
+theme_override_font_sizes/font_size = 34
+text = "●"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="PreviewChamberLabels" type="HBoxContainer" parent="BoardFrame/EditorPreview/PreviewInset/PreviewBoard"]
+layout_mode = 1
+anchors_preset = 12
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 20.0
+offset_top = -54.0
+offset_right = -20.0
+offset_bottom = -12.0
+grow_horizontal = 2
+grow_vertical = 0
+theme_override_constants/separation = 8
+
+[node name="PreviewEasy" type="PanelContainer" parent="BoardFrame/EditorPreview/PreviewInset/PreviewBoard/PreviewChamberLabels"]
+layout_mode = 2
+size_flags_horizontal = 3
+
+[node name="Label" type="Label" parent="BoardFrame/EditorPreview/PreviewInset/PreviewBoard/PreviewChamberLabels/PreviewEasy"]
+layout_mode = 2
+horizontal_alignment = 1
+vertical_alignment = 1
+text = "Easy"
+
+[node name="PreviewBalanced" type="PanelContainer" parent="BoardFrame/EditorPreview/PreviewInset/PreviewBoard/PreviewChamberLabels"]
+layout_mode = 2
+size_flags_horizontal = 3
+
+[node name="Label" type="Label" parent="BoardFrame/EditorPreview/PreviewInset/PreviewBoard/PreviewChamberLabels/PreviewBalanced"]
+layout_mode = 2
+horizontal_alignment = 1
+vertical_alignment = 1
+text = "Balanced"
+
+[node name="PreviewGlobal" type="PanelContainer" parent="BoardFrame/EditorPreview/PreviewInset/PreviewBoard/PreviewChamberLabels"]
+layout_mode = 2
+size_flags_horizontal = 3
+
+[node name="Label" type="Label" parent="BoardFrame/EditorPreview/PreviewInset/PreviewBoard/PreviewChamberLabels/PreviewGlobal"]
+layout_mode = 2
+horizontal_alignment = 1
+vertical_alignment = 1
+text = "Global"
+
+[node name="PreviewRisk" type="PanelContainer" parent="BoardFrame/EditorPreview/PreviewInset/PreviewBoard/PreviewChamberLabels"]
+layout_mode = 2
+size_flags_horizontal = 3
+
+[node name="Label" type="Label" parent="BoardFrame/EditorPreview/PreviewInset/PreviewBoard/PreviewChamberLabels/PreviewRisk"]
+layout_mode = 2
+horizontal_alignment = 1
+vertical_alignment = 1
+text = "Risk"
+
+[node name="PreviewWildcard" type="PanelContainer" parent="BoardFrame/EditorPreview/PreviewInset/PreviewBoard/PreviewChamberLabels"]
+layout_mode = 2
+size_flags_horizontal = 3
+
+[node name="Label" type="Label" parent="BoardFrame/EditorPreview/PreviewInset/PreviewBoard/PreviewChamberLabels/PreviewWildcard"]
+layout_mode = 2
+horizontal_alignment = 1
+vertical_alignment = 1
+text = "Wildcard"
+
 [node name="BoardViewportContainer" type="SubViewportContainer" parent="BoardFrame"]
+visible = false
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
